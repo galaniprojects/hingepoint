@@ -1,6 +1,11 @@
-# Hingepoint.
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/wordmark-dark.svg">
+    <img src="assets/wordmark-light.svg" alt="Hingepoint." height="56">
+  </picture>
+</h1>
 
-An agent skill for the **Hingepoint. way of working**: AI agents write the code, and a human
+An agent skill for the **Hingepoint way of working**: AI agents write the code, and a human
 architect can own it and stand behind it. Work moves from an agreed **intent** to a
 **signed-off spec** and a **calibrated plan**, then through milestone delivery with gated
 human review. Where progress depends on a human decision, approval or delivery, the plan
@@ -124,6 +129,12 @@ CHANGELOG.md                          release notes
 Releases are tagged `vX.Y.Z`. Each tag builds the two download bundles and publishes them on
 the GitHub release: `hingepoint-plugin` is `plugins/hingepoint/` and `hingepoint-skill` is
 `plugins/hingepoint/skills/hingepoint/`. See [CHANGELOG.md](CHANGELOG.md).
+
+## Contributing
+
+Insights from using the method, requests and bug reports are very welcome: please
+[open an issue](https://github.com/galaniprojects/hingepoint/issues/new/choose). See
+[CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Licence
 
