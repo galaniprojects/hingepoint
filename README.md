@@ -31,6 +31,14 @@ Get updates with `/plugin marketplace update hingepoint`.
 
 ### claude.ai, Claude Desktop and Cowork
 
+Add this repository as a marketplace, then install the plugin from it:
+
+1. Open **Customize → Plugins → Add → Add marketplace**.
+2. Enter `galaniprojects/hingepoint` (or the repository URL) and sync.
+3. Install **hingepoint** from the marketplace.
+
+If your client doesn't offer **Add marketplace**, upload the plugin instead:
+
 1. Download `hingepoint-plugin-X.Y.Z.zip` from the [latest release](https://github.com/galaniprojects/hingepoint/releases/latest).
 2. Open **Customize → Plugins → Add → Upload plugin** and choose the zip.
 
