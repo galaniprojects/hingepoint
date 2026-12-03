@@ -1,0 +1,17 @@
+{
+  "name": "hingepoint",
+  "owner": {
+    "name": "Anastasia Galani, Ingo Rübe"
+  },
+  "metadata": {
+    "description": "The Hingepoint. way of working for AI coding agents.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "hingepoint",
+      "source": "./plugins/hingepoint",
+      "description": "Turns an agreed intent into a signed-off spec and plan, then delivers it with gated human review."
+    }
+  ]
+}

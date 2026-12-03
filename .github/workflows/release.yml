@@ -1,0 +1,54 @@
+name: Release
+
+# Pushing a vX.Y.Z tag builds the download bundles and publishes the GitHub release.
+# Run manually with an existing tag to rebuild and replace the assets of that release.
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing tag to rebuild, e.g. v1.0.0
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ env.TAG }}
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Validate plugin and marketplace
+        run: |
+          npx -y @anthropic-ai/claude-code plugin validate plugins/hingepoint --strict
+          npx -y @anthropic-ai/claude-code plugin validate .claude-plugin/marketplace.json --strict
+          jq empty .agents/plugins/marketplace.json .cursor-plugin/marketplace.json gemini-extension.json
+
+      - name: Build bundles
+        run: scripts/build-bundles.sh "$TAG"
+
+      - name: Extract release notes from CHANGELOG
+        run: |
+          version="${TAG#v}"
+          awk -v head="## [$version]" '/^## \[/ { p = (index($0, head) == 1); next } p' CHANGELOG.md > notes.md
+          grep -q '[^[:space:]]' notes.md || { echo "CHANGELOG.md has no section for $version" >&2; exit 1; }
+
+      - name: Publish release
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/*.zip --clobber
+          else
+            gh release create "$TAG" dist/*.zip --verify-tag \
+              --title "Hingepoint ${TAG#v}" --notes-file notes.md
+          fi

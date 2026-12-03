@@ -1,0 +1,20 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "hingepoint",
+  "version": "1.0.0",
+  "description": "The Hingepoint. way of working: turns an agreed intent into a signed-off spec and plan, then delivers it milestone by milestone with gated human review.",
+  "license": "Apache-2.0",
+  "author": {
+    "name": "Anastasia Galani, Ingo Rübe"
+  },
+  "keywords": [
+    "hingepoint",
+    "spec",
+    "planning",
+    "intent",
+    "workflow",
+    "review"
+  ],
+  "homepage": "https://hingepoint.ai",
+  "repository": "https://github.com/galaniprojects/hingepoint"
+}

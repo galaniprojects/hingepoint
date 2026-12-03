@@ -1,0 +1,20 @@
+{
+  "name": "hingepoint",
+  "interface": {
+    "displayName": "Hingepoint"
+  },
+  "plugins": [
+    {
+      "name": "hingepoint",
+      "source": {
+        "source": "local",
+        "path": "./plugins/hingepoint"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
