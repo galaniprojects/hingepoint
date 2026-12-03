@@ -1,0 +1,39 @@
+name: Insight from practice
+description: Share what worked, what didn't, or where the method or the agent got in your way.
+labels: ["insight"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for sharing your experience. Reports from real projects are the most valuable
+        thing you can send us. Please leave out anything confidential from your own codebase or
+        organisation.
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: What were you working on, and which part of the method were you using (intent, spec, plan, milestone delivery, review)?
+    validations:
+      required: true
+  - type: textarea
+    id: insight
+    attributes:
+      label: What you observed
+      description: What worked, what didn't, or what surprised you.
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: What would make it better
+      description: Optional. A change to the method, the skill or the templates you would suggest.
+  - type: input
+    id: harness
+    attributes:
+      label: Harness and version
+      placeholder: e.g. Claude Code 2.1.280, Cursor, Codex
+  - type: input
+    id: version
+    attributes:
+      label: Hingepoint version
+      placeholder: e.g. 1.0.0

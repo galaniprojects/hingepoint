@@ -1,0 +1,55 @@
+name: Bug report
+description: The skill doesn't trigger, an install fails, a template is wrong, or the agent behaves differently from what the skill describes.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please leave out anything confidential from your own codebase or organisation.
+  - type: input
+    id: harness
+    attributes:
+      label: Harness and version
+      placeholder: e.g. Claude Code 2.1.280, Cursor, Codex
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Hingepoint version
+      description: See CHANGELOG.md or your plugin manager.
+      placeholder: e.g. 1.0.0
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: How you installed it
+      options:
+        - Claude Code plugin marketplace
+        - claude.ai / Claude Desktop / Cowork marketplace
+        - Uploaded plugin or skill zip
+        - skills CLI (npx skills add)
+        - Cursor plugin
+        - Gemini CLI extension
+        - Codex plugin
+        - Manual copy
+        - Other
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened
+      description: Include an excerpt of the agent's output or the error message where it helps.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Optional, but it helps us a lot.

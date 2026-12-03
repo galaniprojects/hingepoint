@@ -1,0 +1,26 @@
+name: Request
+description: Ask for a feature, a change to the templates, or support for another harness.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What you need
+      description: The problem you want solved or the situation you are in. This helps us more than a ready-made solution.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: Optional. How you imagine it working.
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: What you do today
+      description: Optional. Any workaround you use now.
+  - type: input
+    id: harness
+    attributes:
+      label: Harness and version
+      placeholder: e.g. Claude Code 2.1.280, Cursor, Codex
